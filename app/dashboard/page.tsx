@@ -56,14 +56,14 @@ export default function DashboardOverviewPage() {
       </div>
 
       <div className="mt-5 grid gap-5 xl:grid-cols-5">
-        <div className="rounded-lg border border-white/10 bg-white/[0.045] p-5 xl:col-span-3">
+        <div className="rounded-lg border border-ink/14 bg-[#f7f8f6] p-5 xl:col-span-3">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">Repository summary</p>
           <p className="mt-4 text-base leading-8 text-ink/72">{demoAnalysis.summary}</p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {demoAnalysis.frameworks.map((framework) => (
-              <div key={framework.name} className="rounded-md border border-white/10 bg-void/64 p-4">
+              <div key={framework.name} className="rounded-md border border-ink/12 bg-white/70 p-4">
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-sm font-medium text-white">{framework.name}</span>
+                  <span className="text-sm font-medium text-ink">{framework.name}</span>
                   <span className="font-mono text-xs text-mint">{framework.confidence}%</span>
                 </div>
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/38">{framework.category}</p>
@@ -71,7 +71,7 @@ export default function DashboardOverviewPage() {
             ))}
           </div>
         </div>
-        <div className="rounded-lg border border-white/10 bg-white/[0.045] p-5 xl:col-span-2">
+        <div className="rounded-lg border border-ink/14 bg-[#f7f8f6] p-5 xl:col-span-2">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-mint">Detected stack</p>
           <div className="mt-6 space-y-4">
             {[
@@ -84,7 +84,7 @@ export default function DashboardOverviewPage() {
                   <Icon className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-white">{label as string}</p>
+                  <p className="text-sm font-semibold text-ink">{label as string}</p>
                   <p className="mt-1 text-sm leading-6 text-ink/56">{value as string}</p>
                 </div>
               </div>

@@ -27,7 +27,7 @@ export default function SettingsPage() {
           ["Database", ["DATABASE_URL", "DIRECT_URL", "SHADOW_DATABASE_URL"]],
           ["Repository Import", ["GITHUB_TOKEN", "MAX_REPO_FILES", "ANALYSIS_TIMEOUT_MS"]]
         ].map(([title, vars]) => (
-          <div key={title as string} className="rounded-lg border border-white/10 bg-white/[0.045] p-5">
+          <div key={title as string} className="rounded-lg border border-ink/14 bg-[#f7f8f6] p-5">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-mint">{title as string}</p>
             <div className="mt-5 space-y-3">
               {(vars as string[]).map((name) => (

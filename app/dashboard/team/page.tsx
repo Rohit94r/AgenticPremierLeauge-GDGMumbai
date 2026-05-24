@@ -26,16 +26,16 @@ export default function TeamPage() {
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_380px]">
-        <div className="overflow-hidden rounded-lg border border-white/10 bg-white/[0.045]">
+        <div className="overflow-hidden rounded-lg border border-ink/14 bg-[#f7f8f6]">
           {members.map(([name, role, email]) => (
-            <div key={email} className="grid gap-3 border-b border-white/10 p-5 last:border-b-0 sm:grid-cols-[1fr_120px_1fr]">
-              <p className="font-medium text-white">{name}</p>
+            <div key={email} className="grid gap-3 border-b border-ink/14 p-5 last:border-b-0 sm:grid-cols-[1fr_120px_1fr]">
+              <p className="font-medium text-ink">{name}</p>
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-mint">{role}</p>
               <p className="text-sm text-ink/52">{email}</p>
             </div>
           ))}
         </div>
-        <form className="rounded-lg border border-white/10 bg-white/[0.045] p-5">
+        <form className="rounded-lg border border-ink/14 bg-[#f7f8f6] p-5">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">Invite member</p>
           <div className="mt-5 space-y-3">
             <Input placeholder="teammate@company.com" type="email" />

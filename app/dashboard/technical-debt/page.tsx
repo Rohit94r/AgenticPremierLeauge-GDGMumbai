@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const severityClass = {
   critical: "border-pink/35 bg-pink/10 text-pink",
-  high: "border-limepulse/35 bg-limepulse/10 text-limepulse",
+  high: "border-ink/20 bg-limepulse/35 text-ink",
   medium: "border-cyan/30 bg-cyan/10 text-cyan",
   low: "border-mint/30 bg-mint/10 text-mint"
 };
@@ -29,7 +29,7 @@ export default function TechnicalDebtPage() {
 
       <div className="mt-5 grid gap-5">
         {demoAnalysis.issues.map((issue) => (
-          <article key={issue.id} className="rounded-lg border border-white/10 bg-white/[0.045] p-5">
+          <article key={issue.id} className="rounded-lg border border-ink/14 bg-[#f7f8f6] p-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div className="flex gap-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-pink/10 text-pink">
@@ -37,7 +37,7 @@ export default function TechnicalDebtPage() {
                 </span>
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
-                    <h2 className="text-xl font-semibold tracking-[-0.02em] text-white">{issue.title}</h2>
+                    <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink">{issue.title}</h2>
                     <span className={cn("rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em]", severityClass[issue.severity])}>
                       {issue.severity}
                     </span>

@@ -11,7 +11,7 @@ const buttonVariants = cva(
         primary:
           "clip-chamfer bg-mint px-5 py-3 text-[#10131b] shadow-mint hover:-translate-y-0.5 hover:bg-[#42efaa]",
         secondary:
-          "clip-chamfer bg-ink px-5 py-3 text-white hover:-translate-y-0.5 hover:bg-[#302f43]",
+          "clip-chamfer bg-ink px-5 py-3 text-paper shadow-[0_14px_30px_rgba(57,56,77,.18)] hover:-translate-y-0.5 hover:bg-[#302f43]",
         dark:
           "clip-chamfer border border-ink/20 bg-white px-5 py-3 text-ink hover:-translate-y-0.5 hover:bg-[#f0f2ef]",
         ghost: "rounded-md px-3 py-2 text-ink/70 hover:bg-ink/5 hover:text-ink",

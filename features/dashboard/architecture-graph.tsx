@@ -11,9 +11,9 @@ export function ArchitectureGraph({ analysis }: { analysis: RepositoryAnalysis }
   const nodes: Node[] = analysis.nodes.map((node, index) => ({
     id: node.id,
     position: graphPositions[index] ?? { x: index * 120, y: index * 80 },
-    data: { label: <div><div className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/52">{node.kind}</div><div className="mt-1 text-sm font-semibold text-white">{node.label}</div>{node.score ? <div className="mt-2 text-xs text-mint">{node.score}% health</div> : null}</div> },
-    style: { width: 178, borderRadius: 8, border: `1px solid ${kindColor[node.kind]}77`, background: "rgba(11,15,26,.92)", boxShadow: `0 0 28px ${kindColor[node.kind]}22`, color: "#E8F0FF", padding: 12 }
+    data: { label: <div><div className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink/52">{node.kind}</div><div className="mt-1 text-sm font-semibold text-ink">{node.label}</div>{node.score ? <div className="mt-2 text-xs text-mint">{node.score}% health</div> : null}</div> },
+    style: { width: 178, borderRadius: 8, border: `1px solid ${kindColor[node.kind]}77`, background: "rgba(247,248,246,.96)", boxShadow: `0 16px 34px ${kindColor[node.kind]}18`, color: "#3B3A50", padding: 12 }
   }));
   const edges: Edge[] = analysis.edges.map((edge) => ({ id: edge.id, source: edge.source, target: edge.target, label: edge.label, animated: true, markerEnd: { type: MarkerType.ArrowClosed, color: "#22D3EE" }, style: { stroke: "#22D3EE", strokeOpacity: 0.65 } }));
-  return <div className="h-[680px] overflow-hidden rounded-lg border border-white/10 bg-[#070A11]"><ReactFlow nodes={nodes} edges={edges} fitView proOptions={{ hideAttribution: true }}><Background color="rgba(232,240,255,.16)" gap={32} /><Controls className="!border-white/10 !bg-void/80 !text-white" /></ReactFlow></div>;
+  return <div className="h-[680px] overflow-hidden rounded-lg border border-ink/14 bg-[#f7f8f6] plus-surface"><ReactFlow nodes={nodes} edges={edges} fitView proOptions={{ hideAttribution: true }}><Background color="rgba(60,59,80,.16)" gap={32} /><Controls className="!border-ink/14 !bg-white/90 !text-ink" /></ReactFlow></div>;
 }

@@ -22,27 +22,27 @@ export default function AiSuggestionsPage() {
 
       <div className="mt-5 space-y-5">
         {demoAnalysis.suggestions.map((suggestion, index) => (
-          <article key={suggestion.id} className="rounded-lg border border-white/10 bg-white/[0.045] p-5">
+          <article key={suggestion.id} className="rounded-lg border border-ink/14 bg-[#f7f8f6] p-5">
             <div className="grid gap-5 lg:grid-cols-[1fr_240px]">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-mint">Suggestion {String(index + 1).padStart(2, "0")}</p>
-                <h2 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-white">{suggestion.title}</h2>
+                <h2 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-ink">{suggestion.title}</h2>
                 <p className="mt-4 max-w-3xl text-sm leading-7 text-ink/64">{suggestion.summary}</p>
                 <div className="mt-5 grid gap-3">
                   {suggestion.steps.map((step) => (
-                    <div key={step} className="flex items-center gap-3 rounded-md border border-white/10 bg-void/64 px-4 py-3 text-sm text-ink/68">
+                    <div key={step} className="flex items-center gap-3 rounded-md border border-ink/12 bg-white/70 px-4 py-3 text-sm text-ink/68">
                       <ArrowRight className="h-4 w-4 text-cyan" />
                       {step}
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="rounded-md border border-white/10 bg-void/64 p-4">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div className="rounded-md border border-ink/12 bg-white/70 p-4">
+                <div className="flex items-center justify-between border-b border-ink/14 pb-3">
                   <span className="text-sm text-ink/54">Impact</span>
                   <span className="font-mono text-sm text-mint">{suggestion.impact}</span>
                 </div>
-                <div className="flex items-center justify-between border-b border-white/10 py-3">
+                <div className="flex items-center justify-between border-b border-ink/14 py-3">
                   <span className="text-sm text-ink/54">Effort</span>
                   <span className="font-mono text-sm text-cyan">{suggestion.effort}</span>
                 </div>

@@ -31,13 +31,13 @@ export default function ArchitecturePage() {
 
       <div className="mt-5 grid gap-5 lg:grid-cols-3">
         {demoAnalysis.nodes.map((node) => (
-          <div key={node.id} className="rounded-lg border border-white/10 bg-white/[0.045] p-5">
+          <div key={node.id} className="rounded-lg border border-ink/14 bg-[#f7f8f6] p-5">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-md bg-mint/10 text-mint">
                 <FileCode2 className="h-5 w-5" />
               </span>
               <div>
-                <p className="font-semibold text-white">{node.label}</p>
+                <p className="font-semibold text-ink">{node.label}</p>
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/42">{node.kind}</p>
               </div>
             </div>

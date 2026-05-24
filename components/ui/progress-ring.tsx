@@ -20,7 +20,7 @@ export function ProgressRing({ value, size = 112, stroke = 9, className }: Progr
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="rgba(232,240,255,.12)"
+          stroke="rgba(60,59,80,.14)"
           strokeWidth={stroke}
         />
         <circle
@@ -42,7 +42,7 @@ export function ProgressRing({ value, size = 112, stroke = 9, className }: Progr
           </linearGradient>
         </defs>
       </svg>
-      <span className="absolute text-2xl font-semibold text-white">{value}</span>
+      <span className="absolute text-2xl font-semibold text-ink">{value}</span>
     </div>
   );
 }
