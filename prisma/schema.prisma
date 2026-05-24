@@ -1,0 +1,186 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String      @id @default(cuid())
+  name          String?
+  email         String      @unique
+  emailVerified Boolean     @default(false)
+  image         String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  accounts      Account[]
+  sessions      Session[]
+  memberships   Membership[]
+  projects      Project[]
+  messages      ChatMessage[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@unique([providerId, accountId])
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Workspace {
+  id          String       @id @default(cuid())
+  name        String
+  slug        String       @unique
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  members     Membership[]
+  projects    Project[]
+  invitations Invitation[]
+}
+
+model Membership {
+  id          String     @id @default(cuid())
+  role        MemberRole @default(MEMBER)
+  userId      String
+  workspaceId String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime   @default(now())
+
+  @@unique([userId, workspaceId])
+}
+
+model Invitation {
+  id          String      @id @default(cuid())
+  email       String
+  role        MemberRole  @default(MEMBER)
+  token       String      @unique
+  acceptedAt  DateTime?
+  workspaceId String
+  workspace   Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime    @default(now())
+  expiresAt   DateTime
+}
+
+model Project {
+  id            String          @id @default(cuid())
+  name          String
+  repositoryUrl String?
+  defaultBranch String          @default("main")
+  provider      RepoProvider    @default(GITHUB)
+  status        AnalysisStatus  @default(QUEUED)
+  workspaceId   String
+  ownerId       String
+  workspace     Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  owner         User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  analyses      AnalysisRun[]
+  files         RepoFile[]
+  messages      ChatMessage[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+model AnalysisRun {
+  id                     String         @id @default(cuid())
+  projectId              String
+  project                Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  status                 AnalysisStatus @default(QUEUED)
+  architectureScore      Int            @default(0)
+  securityScore          Int            @default(0)
+  scalabilityScore       Int            @default(0)
+  maintainabilityScore   Int            @default(0)
+  aiCodeQualityScore     Int            @default(0)
+  frameworkSummary       Json?
+  architectureSummary    Json?
+  technicalDebt          Json?
+  suggestions            Json?
+  graph                  Json?
+  startedAt              DateTime       @default(now())
+  completedAt            DateTime?
+  createdAt              DateTime       @default(now())
+}
+
+model RepoFile {
+  id        String   @id @default(cuid())
+  path      String
+  language  String
+  size      Int
+  summary   String?
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([projectId, path])
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  role      ChatRole
+  content   String
+  projectId String
+  userId    String?
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+}
+
+enum AnalysisStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+enum RepoProvider {
+  GITHUB
+  ZIP
+  MANUAL
+}
+
+enum MemberRole {
+  OWNER
+  ADMIN
+  MEMBER
+  VIEWER
+}
+
+enum ChatRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
